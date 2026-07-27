@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ぷよクエ リーダースキル検索</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>ぷよクエ リーダースキル検索</h1>
+      <p>条件を1つ以上選択して検索してください。</p>
+    </header>
+
+    <section class="search-panel">
+      <h2>基本検索</h2>
+      <div class="form-grid">
+        <label>主属性<select id="mainColor"><option value="">指定なし</option></select></label>
+        <label>副属性<select id="subColor"><option value="">指定なし</option></select></label>
+        <label>加速条件<select id="accelCondition"><option value="">指定なし</option></select></label>
+        <label>加速対象色<select id="accelColor"><option value="">指定なし</option></select></label>
+        <label>加速数<select id="accelAmount"><option value="">指定なし</option></select></label>
+      </div>
+
+      <details id="advancedSearch">
+        <summary>詳細検索</summary>
+        <div class="form-grid advanced-grid">
+          <label>キャラクター名<input id="characterName" type="search" placeholder="名前の一部でも可" /></label>
+          <label>タイプ<select id="type"><option value="">指定なし</option></select></label>
+          <label>レアリティ<select id="rarity"><option value="">指定なし</option></select></label>
+
+          <fieldset class="range-field"><legend>コスト</legend><input id="costMin" type="number" min="0" placeholder="下限" /><span>～</span><input id="costMax" type="number" min="0" placeholder="上限" /></fieldset>
+          <fieldset class="range-field"><legend>攻撃倍率</legend><input id="attackMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="attackMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+          <fieldset class="range-field"><legend>体力倍率</legend><input id="hpMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="hpMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+          <fieldset class="range-field"><legend>回復倍率</legend><input id="recoveryMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="recoveryMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+
+          <label>タフネス<select id="toughness"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+          <label>フィールド展開<select id="field"><option value="">指定なし</option></select></label>
+          <label>チャンスぷよ生成<select id="chancePuyo"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+          <label>ネクストプラス化<select id="nextPlus"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+          <label>自動回復<select id="autoRecovery"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+          <label>割合回復<select id="percentRecovery"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button id="searchButton" type="button">検索</button>
+        <button id="resetButton" type="button" class="secondary">条件をリセット</button>
+      </div>
+      <p id="statusMessage" class="status" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <div class="result-heading">
+        <div>
+          <h2>検索結果</h2>
+          <span id="resultCount"></span>
+        </div>
+        <button id="shareButton" type="button" class="share-button">検索条件のURLをコピー</button>
+      </div>
+      <div id="results" class="results">
+        <p class="empty-message">検索条件を1つ以上選択してください。</p>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
