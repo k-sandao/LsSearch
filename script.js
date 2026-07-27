@@ -14,7 +14,7 @@ const fieldMap = {
 
 let cards = [];
 const $ = id => document.getElementById(id);
-const formIds = ['mainColor','subColor','accelCondition','accelColor','accelAmount','characterName','type','rarity','costMin','costMax','attackMin','attackMax','hpMin','hpMax','recoveryMin','recoveryMax','toughness','field','chancePuyo','nextPlus','autoRecovery','percentRecovery'];
+const formIds = ['mainColor','subColor','accelCondition','accelColor','accelAmount','characterName','type','rarity','costMin','costMax','attackMin','attackMax','hpMin','hpMax','recoveryMin','recoveryMax','notes','accelRequired','toughness','field','chancePuyo','nextPlus','traceIncrease','chainCoefficient','simultaneousCoefficient','damageReduction','autoRecovery','percentRecovery'];
 
 window.addEventListener('DOMContentLoaded', init);
 $('searchButton').addEventListener('click', search);
@@ -46,7 +46,8 @@ function normalizeCard(row) {
 function buildOptions() {
   const mappings = [
     ['mainColor','mainColor'], ['subColor','subColor'], ['accelCondition','accelCondition'], ['accelColor','accelColor'],
-    ['accelAmount','accelAmount'], ['type','type'], ['rarity','rarity'], ['field','field']
+    ['accelAmount','accelAmount'], ['type','type'], ['rarity','rarity'], ['accelRequired','accelRequired'], ['field','field'],
+    ['traceIncrease','traceIncrease'], ['chainCoefficient','chainCoefficient'], ['simultaneousCoefficient','simultaneousCoefficient'], ['damageReduction','damageReduction']
   ];
   mappings.forEach(([elementId, key]) => {
     const select = $(elementId);
@@ -59,6 +60,9 @@ function buildOptions() {
 function formatOption(key, value) {
   if (key === 'rarity') return `★${value}`;
   if (key === 'accelAmount') return `${value}加速`;
+  if (key === 'accelRequired' || key === 'traceIncrease') return `${value}個`;
+  if (key === 'damageReduction') return `${value}%`;
+  if (key === 'chainCoefficient' || key === 'simultaneousCoefficient') return `${value}倍`; 
   return value;
 }
 
@@ -93,10 +97,16 @@ function search({ updateUrl = true } = {}) {
       && inRange(card.attack, c.attackMin, c.attackMax)
       && inRange(card.hp, c.hpMin, c.hpMax)
       && inRange(card.recovery, c.recoveryMin, c.recoveryMax)
+      && includes(card.notes, c.notes)
+      && exact(card.accelRequired, c.accelRequired)
       && exact(card.toughness, c.toughness)
       && exact(card.field, c.field)
       && exact(card.chancePuyo, c.chancePuyo)
       && exact(card.nextPlus, c.nextPlus)
+      && exact(card.traceIncrease, c.traceIncrease)
+      && exact(card.chainCoefficient, c.chainCoefficient)
+      && exact(card.simultaneousCoefficient, c.simultaneousCoefficient)
+      && exact(card.damageReduction, c.damageReduction)
       && exact(card.autoRecovery, c.autoRecovery)
       && exact(card.percentRecovery, c.percentRecovery);
   });

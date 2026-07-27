@@ -25,22 +25,49 @@
 
       <details id="advancedSearch">
         <summary>詳細検索</summary>
-        <div class="form-grid advanced-grid">
-          <label>キャラクター名<input id="characterName" type="search" placeholder="名前の一部でも可" /></label>
-          <label>タイプ<select id="type"><option value="">指定なし</option></select></label>
-          <label>レアリティ<select id="rarity"><option value="">指定なし</option></select></label>
+        <div class="advanced-search-groups">
+          <section class="advanced-row advanced-row-profile" aria-label="基本情報">
+            <h3>基本情報</h3>
+            <div class="form-grid advanced-grid-4">
+              <label>キャラクター名<input id="characterName" type="search" placeholder="名前の一部でも可" /></label>
+              <label>タイプ<select id="type"><option value="">指定なし</option></select></label>
+              <fieldset class="range-field"><legend>コスト</legend><input id="costMin" type="number" min="0" placeholder="下限" /><span>～</span><input id="costMax" type="number" min="0" placeholder="上限" /></fieldset>
+              <label>レアリティ<select id="rarity"><option value="">指定なし</option></select></label>
+            </div>
+          </section>
 
-          <fieldset class="range-field"><legend>コスト</legend><input id="costMin" type="number" min="0" placeholder="下限" /><span>～</span><input id="costMax" type="number" min="0" placeholder="上限" /></fieldset>
-          <fieldset class="range-field"><legend>攻撃倍率</legend><input id="attackMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="attackMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
-          <fieldset class="range-field"><legend>体力倍率</legend><input id="hpMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="hpMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
-          <fieldset class="range-field"><legend>回復倍率</legend><input id="recoveryMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="recoveryMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+          <section class="advanced-row advanced-row-power" aria-label="攻撃・体力倍率">
+            <h3>攻撃・体力倍率</h3>
+            <div class="form-grid advanced-grid-2">
+              <fieldset class="range-field"><legend>攻撃倍率</legend><input id="attackMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="attackMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+              <fieldset class="range-field"><legend>体力倍率</legend><input id="hpMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="hpMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+            </div>
+          </section>
 
-          <label>タフネス<select id="toughness"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
-          <label>フィールド展開<select id="field"><option value="">指定なし</option></select></label>
-          <label>チャンスぷよ生成<select id="chancePuyo"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
-          <label>ネクストプラス化<select id="nextPlus"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
-          <label>自動回復<select id="autoRecovery"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
-          <label>割合回復<select id="percentRecovery"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+          <section class="advanced-row advanced-row-support" aria-label="回復・補助効果">
+            <h3>回復・補助効果</h3>
+            <div class="form-grid advanced-grid-4">
+              <fieldset class="range-field"><legend>回復倍率</legend><input id="recoveryMin" type="number" min="0" step="0.1" placeholder="下限" /><span>～</span><input id="recoveryMax" type="number" min="0" step="0.1" placeholder="上限" /></fieldset>
+              <label>倍率の注意点<input id="notes" type="search" placeholder="注意点の一部でも可" /></label>
+              <label>加速条件個数<select id="accelRequired"><option value="">指定なし</option></select></label>
+              <label>タフネス<select id="toughness"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+            </div>
+          </section>
+
+          <section class="advanced-row advanced-row-special" aria-label="特殊効果">
+            <h3>特殊効果</h3>
+            <div class="form-grid advanced-grid-special">
+              <label>フィールド展開<select id="field"><option value="">指定なし</option></select></label>
+              <label>チャンスぷよ生成<select id="chancePuyo"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+              <label>ネクストプラス化<select id="nextPlus"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+              <label>なぞり増加数<select id="traceIncrease"><option value="">指定なし</option></select></label>
+              <label>連鎖係数<select id="chainCoefficient"><option value="">指定なし</option></select></label>
+              <label>同時消し係数<select id="simultaneousCoefficient"><option value="">指定なし</option></select></label>
+              <label>ダメージ軽減率<select id="damageReduction"><option value="">指定なし</option></select></label>
+              <label>自動回復<select id="autoRecovery"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+              <label>割合回復<select id="percentRecovery"><option value="">指定なし</option><option value="あり">あり</option><option value="なし">なし</option></select></label>
+            </div>
+          </section>
         </div>
       </details>
 
