@@ -6,15 +6,15 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbyMCVGoo5wttF6x-NHEhp_j
 const fieldMap = {
   characterName: 'キャラクター名', mainColor: '主属性', subColor: '副属性', type: 'タイプ', cost: 'コスト', rarity: 'レアリティ',
   attack: 'LS攻撃倍率', hp: 'LS体力倍率', recovery: 'LS回復倍率', notes: 'LS倍率の注意点',
-  accelCondition: '加速条件', accelColor: '加速対象色', accelRequired: '加速条件個数', accelAmount: '加速数', toughness: 'タフネス',
+  accelCondition: '加速条件', accelColor: '加速対象色', accelAmount: '加速数', toughness: 'タフネス',
   field: 'フィールド展開', chancePuyo: 'フィールドチャンスぷよ生成', nextPlus: 'ネクストプラス化', traceIncrease: 'なぞり増加数',
-  chainCoefficient: '連鎖係数', simultaneousCoefficient: '同時消し係数', damageReduction: 'ダメージ軽減率', autoRecovery: '自動回復',
+  chainCoefficient: '連鎖係数', simultaneousCoefficient: '同時消し係数', damageReduction: 'ダメージ軽減率',
   percentRecovery: '割合回復', detailUrl: '詳細URL', id: 'ID'
 };
 
 let cards = [];
 const $ = id => document.getElementById(id);
-const formIds = ['mainColor','subColor','accelCondition','accelColor','accelAmount','characterName','type','rarity','costMin','costMax','attackMin','attackMax','hpMin','hpMax','recoveryMin','recoveryMax','notes','accelRequired','toughness','field','chancePuyo','nextPlus','traceIncrease','chainCoefficient','simultaneousCoefficient','damageReduction','autoRecovery','percentRecovery'];
+const formIds = ['mainColor','subColor','accelCondition','accelColor','accelAmount','characterName','type','rarity','costMin','costMax','attackMin','attackMax','hpMin','hpMax','recoveryMin','recoveryMax','notes','toughness','field','chancePuyo','nextPlus','traceIncrease','chainCoefficient','simultaneousCoefficient','damageReduction','percentRecovery'];
 
 window.addEventListener('DOMContentLoaded', init);
 $('searchButton').addEventListener('click', search);
@@ -38,7 +38,7 @@ async function init() {
 function normalizeCard(row) {
   const card = {};
   Object.entries(fieldMap).forEach(([key, header]) => card[key] = row[header] ?? '');
-  ['cost','rarity','attack','hp','recovery','accelRequired','accelAmount','traceIncrease','chainCoefficient','simultaneousCoefficient','damageReduction']
+  ['cost','rarity','attack','hp','recovery','accelAmount','traceIncrease','chainCoefficient','simultaneousCoefficient','damageReduction']
     .forEach(key => card[key] = card[key] === '' ? null : Number(card[key]));
   return card;
 }
@@ -46,7 +46,7 @@ function normalizeCard(row) {
 function buildOptions() {
   const mappings = [
     ['mainColor','mainColor'], ['subColor','subColor'], ['accelCondition','accelCondition'], ['accelColor','accelColor'],
-    ['accelAmount','accelAmount'], ['type','type'], ['rarity','rarity'], ['accelRequired','accelRequired'], ['field','field'],
+    ['accelAmount','accelAmount'], ['type','type'], ['rarity','rarity'], ['field','field'],
     ['traceIncrease','traceIncrease'], ['chainCoefficient','chainCoefficient'], ['simultaneousCoefficient','simultaneousCoefficient'], ['damageReduction','damageReduction']
   ];
   mappings.forEach(([elementId, key]) => {
@@ -60,7 +60,7 @@ function buildOptions() {
 function formatOption(key, value) {
   if (key === 'rarity') return `★${value}`;
   if (key === 'accelAmount') return `${value}加速`;
-  if (key === 'accelRequired' || key === 'traceIncrease') return `${value}個`;
+  if (key === 'traceIncrease') return `${value}個`;
   if (key === 'damageReduction') return `${value}%`;
   if (key === 'chainCoefficient' || key === 'simultaneousCoefficient') return `${value}倍`; 
   return value;
@@ -98,7 +98,6 @@ function search({ updateUrl = true } = {}) {
       && inRange(card.hp, c.hpMin, c.hpMax)
       && inRange(card.recovery, c.recoveryMin, c.recoveryMax)
       && includes(card.notes, c.notes)
-      && exact(card.accelRequired, c.accelRequired)
       && exact(card.toughness, c.toughness)
       && exact(card.field, c.field)
       && exact(card.chancePuyo, c.chancePuyo)
@@ -107,7 +106,6 @@ function search({ updateUrl = true } = {}) {
       && exact(card.chainCoefficient, c.chainCoefficient)
       && exact(card.simultaneousCoefficient, c.simultaneousCoefficient)
       && exact(card.damageReduction, c.damageReduction)
-      && exact(card.autoRecovery, c.autoRecovery)
       && exact(card.percentRecovery, c.percentRecovery);
   });
 
@@ -131,7 +129,7 @@ function renderResults(items) {
   }
 
   $('results').innerHTML = items.map(card => `
-    <article class="card">
+    <article class="card ${mainColorClass(card.mainColor)}">
       <div class="card-top">
         <div>
           <p class="card-id">ID ${escapeHtml(card.id || '-')}</p>
@@ -157,7 +155,6 @@ function renderResults(items) {
       <div class="card-details">
         ${detailRow('加速条件', card.accelCondition)}
         ${detailRow('加速対象色', card.accelColor)}
-        ${detailRow('加速条件個数', card.accelRequired)}
         ${detailRow('注意点', card.notes)}
       </div>
 
@@ -165,6 +162,12 @@ function renderResults(items) {
     </article>
   `).join('');
 }
+
+function mainColorClass(color) {
+  const classes = { '赤': 'main-red', '青': 'main-blue', '緑': 'main-green', '黄': 'main-yellow', '紫': 'main-purple' };
+  return classes[String(color)] || 'main-default';
+}
+
 function tag(text) { return `<span class="tag">${escapeHtml(String(text))}</span>`; }
 function colorTag(label, color) { return `<span class="tag color-${escapeHtml(String(color))}">${escapeHtml(label)}：${escapeHtml(String(color))}</span>`; }
 function detailRow(label, value) { return value === '' || value === null ? '' : `<p><strong>${escapeHtml(label)}</strong><span>${escapeHtml(String(value))}</span></p>`; }

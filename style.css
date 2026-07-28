@@ -228,3 +228,24 @@ button.secondary { background: #eef2ff; color: #4338ca; }
 @media (max-width: 620px) {
   .advanced-grid-4, .advanced-grid-2, .advanced-grid-special { grid-template-columns: 1fr; }
 }
+
+/* 2026-07 新24列構成・詳細検索3区分 */
+.advanced-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.advanced-row-special h3 { color: #6d28d9; }
+.card.main-red { border-left-color: #ef4444; }
+.card.main-blue { border-left-color: #3b82f6; }
+.card.main-green { border-left-color: #22c55e; }
+.card.main-yellow { border-left-color: #eab308; }
+.card.main-purple { border-left-color: #a855f7; }
+.card.main-default { border-left-color: #94a3b8; }
+/* nth-childによる仮の色分けを無効化 */
+.card:nth-child(5n+1), .card:nth-child(5n+2), .card:nth-child(5n+3), .card:nth-child(5n+4), .card:nth-child(5n) { border-left-color: inherit; }
+.card.main-red { border-left-color: #ef4444; }
+.card.main-blue { border-left-color: #3b82f6; }
+.card.main-green { border-left-color: #22c55e; }
+.card.main-yellow { border-left-color: #eab308; }
+.card.main-purple { border-left-color: #a855f7; }
+.card.main-default { border-left-color: #94a3b8; }
+@media (max-width: 900px) {
+  .advanced-grid-3 { grid-template-columns: 1fr; }
+}
